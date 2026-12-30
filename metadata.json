@@ -1,0 +1,6 @@
+{
+  "name": "Mudline: Backseat Offroad",
+  "description": "3D off-road mudding simulator with realistic 4-wheel suspension physics, deformable muddy trails, differential lock, winch recovery, and a reactive backseat passenger.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

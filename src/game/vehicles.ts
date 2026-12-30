@@ -1,0 +1,328 @@
+import type { VehicleId } from './types';
+
+export interface VehicleSpec {
+  id: VehicleId;
+  name: string;
+  category: string;
+  tagline: string;
+  bodyStyle: 'pickup' | 'open_jeep' | 'mega_truck' | 'prerunner' | 'expedition_van' | 'thar' | 'scorpio' | 'jeep';
+  defaultColor: string;
+
+  // Garage stat bars (1..10)
+  stats: {
+    power: number;
+    grip: number;
+    flex: number;
+    speed: number;
+  };
+
+  // Visual & Chassis geometry
+  wheelRadius: number;
+  wheelWidth: number;
+  trackHalfX: number;
+  frontZ: number;
+  rearZ: number;
+  mountY: number;
+
+  // Physics characteristics
+  mass: number;
+  restLen: number;
+  maxTravel: number;
+  springK: number;
+  damperC: number;
+  antiRollK: number;
+  driveForce2wd: number;
+  driveForce4wd: number;
+  driveForce4l: number;
+  maxSpeed2wd: number;
+  maxSpeed4wd: number;
+  maxSpeed4l: number;
+  mudGripBonus: number;
+  mudSinkFactor: number;
+  steerMax: number;
+  brakeForce: number;
+  winchPull: number;
+  chassisHalfHeight: number;
+}
+
+export const PAINT_SWATCHES: Array<{ name: string; hex: string }> = [
+  { name: 'Sunset Copper', hex: '#d96b27' },
+  { name: 'Trail Emerald', hex: '#2e8b57' },
+  { name: 'Mudder Red', hex: '#d92b2b' },
+  { name: 'Baja Gold', hex: '#f59e0b' },
+  { name: 'Alpine Blue', hex: '#3b82f6' },
+  { name: 'Glacier White', hex: '#e5e7eb' },
+  { name: 'Graphite Slate', hex: '#475569' },
+  { name: 'Desert Tan', hex: '#c7aa7b' },
+];
+
+export const VEHICLES: VehicleSpec[] = [
+  {
+    id: 'pickup',
+    name: 'Trail Pickup',
+    category: 'All-Rounder 4x4',
+    tagline: 'Balanced lifted crew-cab with snorkel, bed spare, and dependable torque.',
+    bodyStyle: 'pickup',
+    defaultColor: '#d96b27',
+    stats: { power: 7, grip: 7, flex: 7, speed: 7 },
+    wheelRadius: 0.56,
+    wheelWidth: 0.42,
+    trackHalfX: 1.04,
+    frontZ: -1.42,
+    rearZ: 1.32,
+    mountY: -0.14,
+    mass: 1850,
+    restLen: 0.62,
+    maxTravel: 0.36,
+    springK: 24500,
+    damperC: 3250,
+    antiRollK: 7800,
+    driveForce2wd: 15200,
+    driveForce4wd: 17600,
+    driveForce4l: 22800,
+    maxSpeed2wd: 38.0,
+    maxSpeed4wd: 34.0,
+    maxSpeed4l: 16.0,
+    mudGripBonus: 1.0,
+    mudSinkFactor: 1.0,
+    steerMax: 0.54,
+    brakeForce: 5800,
+    winchPull: 17500,
+    chassisHalfHeight: 0.48,
+  },
+  {
+    id: 'crawler',
+    name: 'Ridge Crawler',
+    category: 'Rock & Technical',
+    tagline: 'Short-wheelbase open-top crawler with huge suspension flex and tight turning.',
+    bodyStyle: 'open_jeep',
+    defaultColor: '#2e8b57',
+    stats: { power: 7, grip: 9, flex: 10, speed: 5 },
+    wheelRadius: 0.60,
+    wheelWidth: 0.46,
+    trackHalfX: 1.02,
+    frontZ: -1.16,
+    rearZ: 1.08,
+    mountY: -0.10,
+    mass: 1520,
+    restLen: 0.72,
+    maxTravel: 0.46,
+    springK: 19800,
+    damperC: 2700,
+    antiRollK: 4900,
+    driveForce2wd: 14400,
+    driveForce4wd: 17800,
+    driveForce4l: 24600,
+    maxSpeed2wd: 32.0,
+    maxSpeed4wd: 29.0,
+    maxSpeed4l: 15.0,
+    mudGripBonus: 1.18,
+    mudSinkFactor: 0.82,
+    steerMax: 0.64,
+    brakeForce: 5800,
+    winchPull: 19000,
+    chassisHalfHeight: 0.46,
+  },
+  {
+    id: 'bogger',
+    name: 'Swamp Bogger',
+    category: 'Extreme Mud Truck',
+    tagline: 'Monster-lifted V8 with giant wide paddle tires that chew straight through deep bogs.',
+    bodyStyle: 'mega_truck',
+    defaultColor: '#d92b2b',
+    stats: { power: 10, grip: 10, flex: 8, speed: 6 },
+    wheelRadius: 0.78,
+    wheelWidth: 0.58,
+    trackHalfX: 1.24,
+    frontZ: -1.52,
+    rearZ: 1.44,
+    mountY: -0.02,
+    mass: 2280,
+    restLen: 0.78,
+    maxTravel: 0.46,
+    springK: 30000,
+    damperC: 3900,
+    antiRollK: 9400,
+    driveForce2wd: 21400,
+    driveForce4wd: 25800,
+    driveForce4l: 33200,
+    maxSpeed2wd: 35.0,
+    maxSpeed4wd: 32.0,
+    maxSpeed4l: 17.0,
+    mudGripBonus: 1.36,
+    mudSinkFactor: 0.55,
+    steerMax: 0.50,
+    brakeForce: 6800,
+    winchPull: 23500,
+    chassisHalfHeight: 0.52,
+  },
+  {
+    id: 'trophy',
+    name: 'Baja Trophy',
+    category: 'Desert Prerunner',
+    tagline: 'Wide-track high-speed raid truck with soft long-travel coilovers for flying over bumps.',
+    bodyStyle: 'prerunner',
+    defaultColor: '#f59e0b',
+    stats: { power: 9, grip: 6, flex: 9, speed: 10 },
+    wheelRadius: 0.58,
+    wheelWidth: 0.44,
+    trackHalfX: 1.18,
+    frontZ: -1.56,
+    rearZ: 1.42,
+    mountY: -0.16,
+    mass: 1680,
+    restLen: 0.68,
+    maxTravel: 0.44,
+    springK: 22400,
+    damperC: 3150,
+    antiRollK: 8800,
+    driveForce2wd: 20800,
+    driveForce4wd: 23600,
+    driveForce4l: 27400,
+    maxSpeed2wd: 50.0,
+    maxSpeed4wd: 45.0,
+    maxSpeed4l: 20.0,
+    mudGripBonus: 0.94,
+    mudSinkFactor: 1.06,
+    steerMax: 0.52,
+    brakeForce: 6800,
+    winchPull: 16500,
+    chassisHalfHeight: 0.44,
+  },
+  {
+    id: 'expedition',
+    name: 'Overland Rig',
+    category: 'Heavy Expedition',
+    tagline: 'Armored camper-shell hauler built for stability, towing strength, and brutal hill climbs.',
+    bodyStyle: 'expedition_van',
+    defaultColor: '#3b82f6',
+    stats: { power: 8, grip: 8, flex: 6, speed: 6 },
+    wheelRadius: 0.62,
+    wheelWidth: 0.46,
+    trackHalfX: 1.12,
+    frontZ: -1.62,
+    rearZ: 1.56,
+    mountY: -0.12,
+    mass: 2450,
+    restLen: 0.66,
+    maxTravel: 0.36,
+    springK: 32500,
+    damperC: 4200,
+    antiRollK: 11200,
+    driveForce2wd: 19800,
+    driveForce4wd: 24200,
+    driveForce4l: 32000,
+    maxSpeed2wd: 34.0,
+    maxSpeed4wd: 30.0,
+    maxSpeed4l: 16.0,
+    mudGripBonus: 1.12,
+    mudSinkFactor: 0.92,
+    steerMax: 0.48,
+    brakeForce: 7400,
+    winchPull: 25500,
+    chassisHalfHeight: 0.52,
+  },
+  {
+    id: 'thar',
+    name: 'Thar 4x4',
+    category: 'Compact Desi Off-Roader',
+    tagline: 'Boxy 3-door legend with 7-slot grille, removable hardtop, snorkel, and nimble mud agility.',
+    bodyStyle: 'thar',
+    defaultColor: '#e11d48',
+    stats: { power: 8, grip: 9, flex: 9, speed: 7 },
+    wheelRadius: 0.58,
+    wheelWidth: 0.44,
+    trackHalfX: 1.04,
+    frontZ: -1.24,
+    rearZ: 1.18,
+    mountY: -0.12,
+    mass: 1640,
+    restLen: 0.68,
+    maxTravel: 0.42,
+    springK: 22200,
+    damperC: 3000,
+    antiRollK: 6600,
+    driveForce2wd: 15800,
+    driveForce4wd: 19200,
+    driveForce4l: 25600,
+    maxSpeed2wd: 36.0,
+    maxSpeed4wd: 33.0,
+    maxSpeed4l: 16.5,
+    mudGripBonus: 1.18,
+    mudSinkFactor: 0.86,
+    steerMax: 0.60,
+    brakeForce: 6000,
+    winchPull: 18500,
+    chassisHalfHeight: 0.46,
+  },
+  {
+    id: 'scorpio',
+    name: 'Scorpio SUV',
+    category: 'Heavy Muscular SUV',
+    tagline: 'Tall bold 5-door SUV with chrome tooth grille, commanding stance, strong highway pace, and 4x4 torque.',
+    bodyStyle: 'scorpio',
+    defaultColor: '#f1f5f9',
+    stats: { power: 9, grip: 8, flex: 7, speed: 9 },
+    wheelRadius: 0.56,
+    wheelWidth: 0.42,
+    trackHalfX: 1.08,
+    frontZ: -1.50,
+    rearZ: 1.46,
+    mountY: -0.14,
+    mass: 2120,
+    restLen: 0.62,
+    maxTravel: 0.36,
+    springK: 27800,
+    damperC: 3650,
+    antiRollK: 9800,
+    driveForce2wd: 19600,
+    driveForce4wd: 22800,
+    driveForce4l: 28600,
+    maxSpeed2wd: 44.0,
+    maxSpeed4wd: 40.0,
+    maxSpeed4l: 17.5,
+    mudGripBonus: 1.06,
+    mudSinkFactor: 0.94,
+    steerMax: 0.52,
+    brakeForce: 6800,
+    winchPull: 21000,
+    chassisHalfHeight: 0.49,
+  },
+  {
+    id: 'jeep',
+    name: 'Jeep 4-Door',
+    category: 'Trail Icon 4x4',
+    tagline: 'Classic 4-door Rubicon-style crawler with flat hood, 7-slot grille, sport bars, and massive articulation.',
+    bodyStyle: 'jeep',
+    defaultColor: '#84cc16',
+    stats: { power: 8, grip: 9, flex: 10, speed: 7 },
+    wheelRadius: 0.62,
+    wheelWidth: 0.46,
+    trackHalfX: 1.06,
+    frontZ: -1.42,
+    rearZ: 1.38,
+    mountY: -0.10,
+    mass: 1780,
+    restLen: 0.72,
+    maxTravel: 0.45,
+    springK: 22600,
+    damperC: 3050,
+    antiRollK: 5800,
+    driveForce2wd: 16400,
+    driveForce4wd: 20200,
+    driveForce4l: 26800,
+    maxSpeed2wd: 35.0,
+    maxSpeed4wd: 32.0,
+    maxSpeed4l: 16.5,
+    mudGripBonus: 1.22,
+    mudSinkFactor: 0.80,
+    steerMax: 0.58,
+    brakeForce: 6200,
+    winchPull: 19500,
+    chassisHalfHeight: 0.47,
+  },
+];
+
+export function getVehicleSpec(id: VehicleId): VehicleSpec {
+  return VEHICLES.find((v) => v.id === id) ?? VEHICLES[0];
+}
